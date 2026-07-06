@@ -1,0 +1,4 @@
+# Map source paths to AI/HU pages that may need review after behavior changes.
+# Keep entries project-specific and use repository-relative paths.
+version: 1
+mappings: []
