@@ -1,4 +1,4 @@
-# Project Documentation Workflow for Codex
+# Project Documentation Workflow for Google Antigravity
 
 Скилл поддерживает локальную документацию проекта в трёх слоях:
 
@@ -7,22 +7,12 @@
 - `docs/Plans` — планы и проверенные точки продолжения работы.
 
 `docs/` автоматически добавляется в `.gitignore` и не должен попадать в
-коммиты. Скилл работает в Codex app, CLI и IDE extension.
-
-## Версии для других агентов
-
-- [Claude Code](https://github.com/martferrow/project-documentation-workflow/tree/claude)
-  — ветка `claude`, нативные пути `.claude/skills` и `CLAUDE.md`.
-- [Grok Build](https://github.com/martferrow/project-documentation-workflow/tree/grok)
-  — ветка `grok`, нативные пути `.grok/skills` и `AGENTS.md`.
-
-В каждой ветке README содержит отдельные промты для глобальной и проектной
-установки.
+коммиты. Эта ветка предназначена для **Google Antigravity** и Antigravity CLI.
 
 ## Репозиторий
 
-Канонический адрес:
-`https://github.com/martferrow/project-documentation-workflow`.
+Канонический адрес ветки:
+`https://github.com/martferrow/project-documentation-workflow/tree/antigravity`.
 
 Лицензия пока не выбрана. До добавления `LICENSE` исходники можно
 просматривать, но у других пользователей нет явного разрешения копировать,
@@ -30,74 +20,86 @@
 
 ## Глобальная установка
 
-Этот вариант делает скилл доступным во всех проектах пользователя. Отправьте
-Codex один промт:
+Отправьте Antigravity один промт:
 
 ```text
-Используй $skill-installer и установи глобально скилл из https://github.com/martferrow/project-documentation-workflow/tree/main/skills/project-documentation-workflow. Затем аккуратно добавь в ~/.codex/AGENTS.md, не удаляя существующие инструкции: “For every non-trivial project task, use $project-documentation-workflow. If docs/AI/BOOTSTRAP.md exists, read it and docs/Plans/inline.md before broad exploration. If the structure is absent and the task authorizes project changes, initialize it with the skill.” Проверь наличие SKILL.md и сообщи итоговые пути. Если скилл не появился в списке, попроси перезапустить Codex.
+Установи skill из https://github.com/martferrow/project-documentation-workflow/tree/antigravity/skills/project-documentation-workflow глобально для Google Antigravity: скопируй папку skill в ~/.gemini/config/skills/project-documentation-workflow. Не перезаписывай существующую папку без моего подтверждения. Затем аккуратно добавь в ~/.gemini/GEMINI.md, не удаляя существующие инструкции: “For every non-trivial project task, use the project-documentation-workflow skill. If docs/AI/BOOTSTRAP.md exists, read it and docs/Plans/inline.md before broad exploration. If the structure is absent and the task authorizes project changes, initialize it with the skill.” Проверь наличие SKILL.md и всех scripts/assets/references. Если skill не появился в текущем чате, попроси открыть новый чат или перезапустить Antigravity.
 ```
 
-Глобальная установка делает скилл доступным, а правило в
-`~/.codex/AGENTS.md` заставляет Codex применять его к нетривиальной работе.
-Одного только `allow_implicit_invocation` недостаточно для строгой
-обязательности: неявный выбор скилла остаётся решением модели.
+Папка `~/.gemini/config/skills` делает skill доступным глобально, а
+`~/.gemini/GEMINI.md` добавляет постоянное правило. Правило нужно потому, что
+автоматический выбор skill остаётся решением модели.
 
 ## Установка только в текущий проект
 
-Откройте проект в Codex и отправьте:
+Откройте проект в Antigravity и отправьте:
 
 ```text
-Установи скилл из https://github.com/martferrow/project-documentation-workflow/tree/main/skills/project-documentation-workflow только для текущего репозитория: помести саму папку скилла в <repo-root>/.agents/skills/project-documentation-workflow. Не перезаписывай существующую папку без моего подтверждения. Затем аккуратно добавь в корневой AGENTS.md, не удаляя существующие инструкции: “For every non-trivial project task, use $project-documentation-workflow. If docs/AI/BOOTSTRAP.md exists, read it and docs/Plans/inline.md before broad exploration. If the structure is absent and the task authorizes project changes, initialize it with the skill.” Проверь структуру скилла и сообщи изменённые пути.
+Установи skill из https://github.com/martferrow/project-documentation-workflow/tree/antigravity/skills/project-documentation-workflow только для текущего workspace: помести папку skill в <workspace-root>/.agents/skills/project-documentation-workflow. Не перезаписывай существующую папку без моего подтверждения. Затем создай или аккуратно обнови workspace rule <workspace-root>/.agents/rules/project-documentation-workflow.md, не удаляя существующие правила, таким текстом: “For every non-trivial project task, use the project-documentation-workflow skill. If docs/AI/BOOTSTRAP.md exists, read it and docs/Plans/inline.md before broad exploration. If the structure is absent and the task authorizes project changes, initialize it with the skill.” Проверь структуру skill и сообщи изменённые пути.
 ```
 
-Папку `.agents/skills/project-documentation-workflow` и корневой `AGENTS.md`
-можно коммитить: тогда правила получит вся команда. Создаваемая скиллом папка
+Папку `.agents/skills/project-documentation-workflow` и rule в
+`.agents/rules/` можно коммитить для всей команды. Создаваемая скиллом папка
 `docs/` останется локальной.
 
-## Первый запуск в проекте
+## Первый запуск
 
 ```text
-Используй $project-documentation-workflow: создай локальную структуру документации в текущем проекте, затем запусти встроенную проверку и исправь найденные ошибки.
+Используй project-documentation-workflow skill: создай локальную структуру документации в текущем проекте, затем запусти встроенную проверку и исправь найденные ошибки.
 ```
 
-Bootstrap не перезаписывает существующие файлы. Он только создаёт отсутствующие
+Bootstrap не перезаписывает существующие файлы. Он создаёт только отсутствующие
 каталоги и шаблоны и добавляет точную строку `/docs/` в `.gitignore`.
+
+## Проверка установки
+
+В Antigravity можно спросить:
+
+```text
+What skills are available?
+```
+
+В Antigravity CLI используйте:
+
+```text
+/skills
+```
+
+Если Antigravity был запущен до появления каталога skill и не обнаружил его,
+начните новый чат или перезапустите Antigravity.
+
+## Совместимость
+
+Antigravity skills используют открытый формат `SKILL.md`, поэтому сама папка
+skill почти совпадает с Codex-веткой. Отличаются только установочные пути и
+файлы постоянных правил.
+
+Эта ветка использует текущие нативные пути Antigravity:
+
+- глобальные skills: `~/.gemini/config/skills/<skill-folder>/`;
+- workspace skills: `<workspace-root>/.agents/skills/<skill-folder>/`;
+- глобальное правило: `~/.gemini/GEMINI.md`;
+- workspace rules: `<workspace-root>/.agents/rules/`.
+
+В старых материалах может встречаться `.agent/skills`; эта ветка намеренно
+использует `.agents/skills`, чтобы соответствовать актуальной документации.
 
 ## Обновление
 
-Для глобальной копии снова попросите Codex использовать `$skill-installer`.
-Установщик безопасно остановится, если папка назначения уже существует: сначала
-сравните изменения, затем удалите или переименуйте старую копию и повторите
-установку.
+Попросите Antigravity скачать ту же папку из ветки `antigravity`, показать diff
+и заменить только файлы skill. Не разрешайте обновлению трогать локальный
+`docs/`.
 
-Для проектной копии попросите Codex обновить
-`.agents/skills/project-documentation-workflow` из того же GitHub URL, показать
-diff и не трогать `docs/`.
+## Надёжность
 
-## Важное ограничение
+Skill может запускаться автоматически по `description` или вручную через прямое
+упоминание `project-documentation-workflow skill`. Rule повышает постоянство
+поведения, но не заменяет технические hooks, если требуется жёсткое
+enforcement.
 
-Новый скилл обычно обнаруживается автоматически, но уже открытый чат мог
-получить список скиллов до установки. Если явное упоминание
-`$project-documentation-workflow` не работает, перезапустите Codex или откройте
-новый чат. Нельзя технически гарантировать внедрение нового скилла в контекст
-уже выполняющегося сообщения.
+Репозиторий включает smoke-тест для Windows, Linux и macOS.
 
-## Структура репозитория
-
-```text
-skills/
-  project-documentation-workflow/
-    SKILL.md
-    agents/openai.yaml
-    assets/
-    references/
-    scripts/
-```
-
-Перед установкой чужого скилла просмотрите `SKILL.md` и содержимое `scripts/`:
-они становятся инструкциями и исполняемыми помощниками для Codex.
-
-Репозиторий включает GitHub Actions smoke-тест для Windows, Linux и macOS.
-
-Официальная документация: [Agent Skills](https://developers.openai.com/codex/skills)
-и [Customization](https://developers.openai.com/codex/concepts/customization).
+Официальная документация:
+[Antigravity Agent Skills](https://antigravity.google/docs/skills),
+[Rules & Workflows](https://antigravity.google/docs/rules-workflows) и
+[Best Practices](https://antigravity.google/docs/cli/best-practices).
