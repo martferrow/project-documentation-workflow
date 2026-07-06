@@ -15,6 +15,9 @@
   — ветка `claude`, нативные пути `.claude/skills` и `CLAUDE.md`.
 - [Grok Build](https://github.com/martferrow/project-documentation-workflow/tree/grok)
   — ветка `grok`, нативные пути `.grok/skills` и `AGENTS.md`.
+- [Google Antigravity](https://github.com/martferrow/project-documentation-workflow/tree/antigravity)
+  — ветка `antigravity`, нативные пути `.agents/skills`,
+  `~/.gemini/config/skills` и Antigravity rules.
 
 В каждой ветке README содержит отдельные промты для глобальной и проектной
 установки.
