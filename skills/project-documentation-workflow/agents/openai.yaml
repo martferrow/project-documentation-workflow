@@ -1,6 +1,0 @@
-interface:
-  display_name: "Project Documentation Workflow"
-  short_description: "Keep HU, AI, and Plans documentation current"
-  default_prompt: "Use $project-documentation-workflow to continue this project safely and keep its local documentation synchronized."
-policy:
-  allow_implicit_invocation: true
