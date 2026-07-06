@@ -1,4 +1,4 @@
-# Project Documentation Workflow for Codex
+# Project Documentation Workflow for Claude Code
 
 Скилл поддерживает локальную документацию проекта в трёх слоях:
 
@@ -7,12 +7,12 @@
 - `docs/Plans` — планы и проверенные точки продолжения работы.
 
 `docs/` автоматически добавляется в `.gitignore` и не должен попадать в
-коммиты. Скилл работает в Codex app, CLI и IDE extension.
+коммиты. Эта ветка предназначена для **Claude Code**.
 
 ## Репозиторий
 
-Канонический адрес:
-`https://github.com/martferrow/project-documentation-workflow`.
+Канонический адрес ветки:
+`https://github.com/martferrow/project-documentation-workflow/tree/claude`.
 
 Лицензия пока не выбрана. До добавления `LICENSE` исходники можно
 просматривать, но у других пользователей нет явного разрешения копировать,
@@ -20,74 +20,58 @@
 
 ## Глобальная установка
 
-Этот вариант делает скилл доступным во всех проектах пользователя. Отправьте
-Codex один промт:
+Отправьте Claude Code один промт:
 
 ```text
-Используй $skill-installer и установи глобально скилл из https://github.com/martferrow/project-documentation-workflow/tree/main/skills/project-documentation-workflow. Затем аккуратно добавь в ~/.codex/AGENTS.md, не удаляя существующие инструкции: “For every non-trivial project task, use $project-documentation-workflow. If docs/AI/BOOTSTRAP.md exists, read it and docs/Plans/inline.md before broad exploration. If the structure is absent and the task authorizes project changes, initialize it with the skill.” Проверь наличие SKILL.md и сообщи итоговые пути. Если скилл не появился в списке, попроси перезапустить Codex.
+Установи skill из https://github.com/martferrow/project-documentation-workflow/tree/claude/skills/project-documentation-workflow глобально: скопируй папку skill в ~/.claude/skills/project-documentation-workflow. Не перезаписывай существующую папку без моего подтверждения. Затем аккуратно добавь в ~/.claude/CLAUDE.md, не удаляя существующие инструкции: “For every non-trivial project task, use /project-documentation-workflow. If docs/AI/BOOTSTRAP.md exists, read it and docs/Plans/inline.md before broad exploration. If the structure is absent and the task authorizes project changes, initialize it with the skill.” Проверь наличие SKILL.md и всех scripts/assets/references. Если каталог ~/.claude/skills был создан впервые в текущей сессии и skill не появился, попроси перезапустить Claude Code.
 ```
 
-Глобальная установка делает скилл доступным, а правило в
-`~/.codex/AGENTS.md` заставляет Codex применять его к нетривиальной работе.
-Одного только `allow_implicit_invocation` недостаточно для строгой
-обязательности: неявный выбор скилла остаётся решением модели.
+Папка `~/.claude/skills` делает skill доступным во всех проектах, а
+`~/.claude/CLAUDE.md` добавляет постоянную инструкцию для новых сессий.
 
 ## Установка только в текущий проект
 
-Откройте проект в Codex и отправьте:
+Откройте проект в Claude Code и отправьте:
 
 ```text
-Установи скилл из https://github.com/martferrow/project-documentation-workflow/tree/main/skills/project-documentation-workflow только для текущего репозитория: помести саму папку скилла в <repo-root>/.agents/skills/project-documentation-workflow. Не перезаписывай существующую папку без моего подтверждения. Затем аккуратно добавь в корневой AGENTS.md, не удаляя существующие инструкции: “For every non-trivial project task, use $project-documentation-workflow. If docs/AI/BOOTSTRAP.md exists, read it and docs/Plans/inline.md before broad exploration. If the structure is absent and the task authorizes project changes, initialize it with the skill.” Проверь структуру скилла и сообщи изменённые пути.
+Установи skill из https://github.com/martferrow/project-documentation-workflow/tree/claude/skills/project-documentation-workflow только для текущего репозитория: помести папку skill в <repo-root>/.claude/skills/project-documentation-workflow. Не перезаписывай существующую папку без моего подтверждения. Затем аккуратно добавь в корневой CLAUDE.md, не удаляя существующие инструкции: “For every non-trivial project task, use /project-documentation-workflow. If docs/AI/BOOTSTRAP.md exists, read it and docs/Plans/inline.md before broad exploration. If the structure is absent and the task authorizes project changes, initialize it with the skill.” Проверь установку и сообщи изменённые пути.
 ```
 
-Папку `.agents/skills/project-documentation-workflow` и корневой `AGENTS.md`
-можно коммитить: тогда правила получит вся команда. Создаваемая скиллом папка
-`docs/` останется локальной.
+Папку `.claude/skills/project-documentation-workflow` и корневой `CLAUDE.md`
+можно коммитить для всей команды. Создаваемая скиллом папка `docs/` останется
+локальной.
 
-## Первый запуск в проекте
+## Первый запуск
 
 ```text
-Используй $project-documentation-workflow: создай локальную структуру документации в текущем проекте, затем запусти встроенную проверку и исправь найденные ошибки.
+/project-documentation-workflow Создай локальную структуру документации в текущем проекте, затем запусти встроенную проверку и исправь найденные ошибки.
 ```
 
-Bootstrap не перезаписывает существующие файлы. Он только создаёт отсутствующие
+Bootstrap не перезаписывает существующие файлы. Он создаёт только отсутствующие
 каталоги и шаблоны и добавляет точную строку `/docs/` в `.gitignore`.
+
+## Проверка установки
+
+- Выполните `/project-documentation-workflow` или найдите skill в меню `/`.
+- Для глобальной копии проверьте `~/.claude/skills/project-documentation-workflow/SKILL.md`.
+- Для проектной копии проверьте `.claude/skills/project-documentation-workflow/SKILL.md`.
+
+Claude Code отслеживает изменения skill в живой сессии. Если верхнеуровневый
+каталог skills не существовал при старте, может потребоваться перезапуск.
 
 ## Обновление
 
-Для глобальной копии снова попросите Codex использовать `$skill-installer`.
-Установщик безопасно остановится, если папка назначения уже существует: сначала
-сравните изменения, затем удалите или переименуйте старую копию и повторите
-установку.
+Попросите Claude Code скачать ту же папку из ветки `claude`, показать diff и
+заменить только файлы skill. Не разрешайте обновлению трогать локальный `docs/`.
 
-Для проектной копии попросите Codex обновить
-`.agents/skills/project-documentation-workflow` из того же GitHub URL, показать
-diff и не трогать `docs/`.
+## Надёжность
 
-## Важное ограничение
+Skill может запускаться автоматически по `description` или вручную как
+`/project-documentation-workflow`. `CLAUDE.md` повышает постоянство поведения,
+но остаётся контекстной инструкцией, а не техническим enforcement-механизмом.
 
-Новый скилл обычно обнаруживается автоматически, но уже открытый чат мог
-получить список скиллов до установки. Если явное упоминание
-`$project-documentation-workflow` не работает, перезапустите Codex или откройте
-новый чат. Нельзя технически гарантировать внедрение нового скилла в контекст
-уже выполняющегося сообщения.
+Репозиторий включает smoke-тест для Windows, Linux и macOS.
 
-## Структура репозитория
-
-```text
-skills/
-  project-documentation-workflow/
-    SKILL.md
-    agents/openai.yaml
-    assets/
-    references/
-    scripts/
-```
-
-Перед установкой чужого скилла просмотрите `SKILL.md` и содержимое `scripts/`:
-они становятся инструкциями и исполняемыми помощниками для Codex.
-
-Репозиторий включает GitHub Actions smoke-тест для Windows, Linux и macOS.
-
-Официальная документация: [Agent Skills](https://developers.openai.com/codex/skills)
-и [Customization](https://developers.openai.com/codex/concepts/customization).
+Официальная документация:
+[Claude Code skills](https://code.claude.com/docs/en/slash-commands) и
+[CLAUDE.md](https://code.claude.com/docs/en/memory).

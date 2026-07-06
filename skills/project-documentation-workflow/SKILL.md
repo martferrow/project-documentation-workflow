@@ -7,9 +7,11 @@ description: Create and maintain local project knowledge in docs/HU, docs/AI, an
 
 ## Establish paths
 
-Resolve `<skill-dir>` to the directory containing this `SKILL.md`. Resolve
-`<repo-root>` to the current project or repository root. Never derive the
-project root from the installed skill's location.
+Use `${CLAUDE_SKILL_DIR}` as `<skill-dir>` and `${CLAUDE_PROJECT_DIR}` as
+`<repo-root>`. These substitutions are provided by current Claude Code. On an
+older version without project-directory substitution, resolve `<repo-root>` to
+the current repository root. Never derive it from the installed skill's
+location.
 
 Use an available Python 3 launcher: `python3`, `python`, or `py -3`.
 
@@ -26,7 +28,7 @@ If `docs/AI/BOOTSTRAP.md` exists:
 If the structure is absent and the user authorized project changes, run:
 
 ```text
-<python3> "<skill-dir>/scripts/bootstrap_docs.py" --root "<repo-root>"
+<python3> "${CLAUDE_SKILL_DIR}/scripts/bootstrap_docs.py" --root "${CLAUDE_PROJECT_DIR}"
 ```
 
 The bootstrap is additive: it creates missing files, preserves existing files,
@@ -98,7 +100,7 @@ Read `references/delegation.md` before delegating documentation work.
 2. Run:
 
    ```text
-   <python3> "<skill-dir>/scripts/docs_guard.py" --root "<repo-root>"
+   <python3> "${CLAUDE_SKILL_DIR}/scripts/docs_guard.py" --root "${CLAUDE_PROJECT_DIR}"
    ```
 
 3. Fix guard failures; do not hide or downgrade them.

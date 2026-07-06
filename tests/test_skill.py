@@ -44,18 +44,20 @@ class SkillPackageTests(unittest.TestCase):
         self.assertLessEqual(len(fields["description"]), 1024)
         self.assertNotRegex(fields["description"], r"[<>]")
 
-        metadata = (SKILL_SOURCE / "agents" / "openai.yaml").read_text(
-            encoding="utf-8"
+        self.assertFalse(
+            (SKILL_SOURCE / "agents" / "openai.yaml").exists(),
+            "Claude branch must not ship Codex-only UI metadata",
         )
-        self.assertIn("$project-documentation-workflow", metadata)
-        self.assertIn("allow_implicit_invocation: true", metadata)
+        readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("~/.claude/skills/project-documentation-workflow", readme)
+        self.assertIn("/project-documentation-workflow", readme)
 
     def test_installed_layout_bootstrap_is_additive_and_guarded(self) -> None:
         with tempfile.TemporaryDirectory(prefix="skill smoke ") as temp:
             project = Path(temp) / "project with spaces"
             installed = (
                 project
-                / ".agents"
+                / ".claude"
                 / "skills"
                 / "project-documentation-workflow"
             )
