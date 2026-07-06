@@ -9,6 +9,16 @@
 `docs/` автоматически добавляется в `.gitignore` и не должен попадать в
 коммиты. Скилл работает в Codex app, CLI и IDE extension.
 
+## Версии для других агентов
+
+- [Claude Code](https://github.com/martferrow/project-documentation-workflow/tree/claude)
+  — ветка `claude`, нативные пути `.claude/skills` и `CLAUDE.md`.
+- [Grok Build](https://github.com/martferrow/project-documentation-workflow/tree/grok)
+  — ветка `grok`, нативные пути `.grok/skills` и `AGENTS.md`.
+
+В каждой ветке README содержит отдельные промты для глобальной и проектной
+установки.
+
 ## Репозиторий
 
 Канонический адрес:
